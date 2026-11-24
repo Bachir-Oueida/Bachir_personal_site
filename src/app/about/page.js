@@ -1,17 +1,34 @@
 import Image from "next/image";
 import Link from "next/link";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbSchema } from "../../lib/schema";
+import { buildMetadata } from "../../lib/site";
 import "../../styles/about.css";
+
+export const metadata = buildMetadata({
+  title: "About Bachir Oueida, Beverly Hills Luxury Real Estate Agent",
+  description:
+    "Bachir Oueida has 30+ years of experience as a Douglas Elliman luxury real estate agent in Beverly Hills, with record-setting sales at The Century in Century City and coverage in Forbes, WSJ and Robb Report.",
+  path: "/about",
+  image: "/images/aboutImage.jpeg",
+});
 
 export default function AboutPage() {
   return (
     <>
+    <JsonLd
+      data={breadcrumbSchema([
+        { name: "Home", path: "/" },
+        { name: "About", path: "/about" },
+      ])}
+    />
     <div className="about-page">
       {/* Hero Section */}
       <section className="about-hero">
         <div className="about-hero-background">
           <Image
             src="/images/bg-house.jpg"
-            alt="Luxury Real Estate"
+            alt="Luxury home in Beverly Hills, Los Angeles"
             fill
             className="hero-bg-image"
             priority
@@ -28,6 +45,11 @@ export default function AboutPage() {
                 neighborhoods in Los Angeles, delivering unparalleled service
                 and expertise.
               </p>
+              <p>
+                Douglas Elliman Real Estate, 150 El Camino Drive, Suite 300, Beverly Hills, CA 90212.{" "}
+                <a href="tel:+13107227727">310.722.7727</a> |{" "}
+                <a href="mailto:bachir@oueida.com">bachir@oueida.com</a>
+              </p>
             </div>
           </div>
         </div>
@@ -40,7 +62,7 @@ export default function AboutPage() {
             <div className="story-image">
               <Image
                 src="/images/aboutImage.jpeg"
-                alt="Bachir Oueida"
+                alt="Bachir Oueida, Douglas Elliman luxury real estate agent in Beverly Hills"
                 fill
                 sizes="(max-width: 768px) 100vw, 420px"
                 className="profile-image"
@@ -79,13 +101,13 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Bachir Oueida is a full service Beverly Hills Realtor with
-                  years of experience in Beverly Hills, Los Angles and beyond.
+                  years of experience in Beverly Hills, Los Angeles and beyond.
                   Dedicated to making the process of buying, selling or leasing
                   real estate seamless, efficient, and as enjoyable as possible
                   by providing solid guidance each step of the way. With a
                   dedicated approach, Bachir Oueida is your resource to all
                   things real estate. As a member of the worlds leading
-                  independent consultancy firms Frank Knight, Bachir has a
+                  independent consultancy firms Knight Frank, Bachir has a
                   competitive advantage to ensure clients have the most up to
                   date advice and guidance whether you’re buying, selling, or
                   investing. Bachir and his associates offer unforgettable world
@@ -194,7 +216,7 @@ export default function AboutPage() {
             <article className="specialty-item">
               <Image
                 src="/images/beverly-hills.jpg"
-                alt="Beverly Hills"
+                alt="Luxury estates in Beverly Hills"
                 width={640}
                 height={400}
                 className="specialty-image"
@@ -210,7 +232,7 @@ export default function AboutPage() {
             <article className="specialty-item">
               <Image
                 src="/images/malibu.jpg"
-                alt="Malibu"
+                alt="Oceanfront homes in Malibu"
                 width={640}
                 height={400}
                 className="specialty-image"
@@ -223,7 +245,7 @@ export default function AboutPage() {
             <article className="specialty-item">
               <Image
                 src="/images/bel-air.jpg"
-                alt="Bel Air"
+                alt="Estates in Bel Air, Los Angeles"
                 width={640}
                 height={400}
                 className="specialty-image"
@@ -238,7 +260,7 @@ export default function AboutPage() {
             <article className="specialty-item">
               <Image
                 src="/images/holmby-hills.jpg"
-                alt="Holmby Hills"
+                alt="Luxury properties in Holmby Hills"
                 width={640}
                 height={400}
                 className="specialty-image"

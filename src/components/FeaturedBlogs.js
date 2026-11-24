@@ -2,20 +2,17 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { getFeaturedBlogs, formatDate } from "../utils/blogUtils";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 import "../styles/featuredBlogs.css";
 
-export default function FeaturedBlogs() {
+// `blogs` is prepared on the server (title, slug, excerpt, image, formattedDate, readTime)
+// so the full article bodies are not shipped in the client bundle.
+export default function FeaturedBlogs({ blogs = [] }) {
   const [sectionRef, sectionVisible] = useScrollAnimation({ threshold: 0.2 });
   const [titleRef, titleVisible] = useScrollAnimation({ threshold: 0.3 });
   const [blogsRef, blogsVisible] = useScrollAnimation({ threshold: 0.3 });
 
-  const featuredBlogs = getFeaturedBlogs().slice(0, 3); // Get first 3 featured blogs
-
-  // Debug logging
-  // console.log('Featured blogs:', featuredBlogs);
-  // console.log('Featured blogs length:', featuredBlogs.length);
+  const featuredBlogs = blogs;
 
   return (
     <section 
@@ -35,11 +32,7 @@ export default function FeaturedBlogs() {
           ref={blogsRef}
           className={`featured-blogs-grid slide-in-up ${blogsVisible ? 'animate' : ''}`}
         >
-          {featuredBlogs.length === 0 ? (
-            <div style={{ padding: '20px', textAlign: 'center', color: 'red' }}>
-              No featured blogs found. Debug info: Check console for details.
-            </div>
-          ) : (
+          {featuredBlogs.length === 0 ? null : (
             featuredBlogs.map((blog, index) => (
               <Link 
                 key={blog.id}
@@ -70,7 +63,7 @@ export default function FeaturedBlogs() {
                   
                   <div className="blog-meta">
                     <div className="blog-date">
-                      <span>{formatDate(blog.publishedDate)}</span>
+                      <span>{blog.formattedDate}</span>
                     </div>
                     <div className="blog-read-time">
                       <span>{blog.readTime}</span>

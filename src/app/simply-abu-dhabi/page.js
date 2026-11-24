@@ -1,19 +1,34 @@
 import Image from "next/image";
 import publications from "../../data/publications";
+import JsonLd from "../../components/JsonLd";
+import { breadcrumbSchema } from "../../lib/schema";
+import { buildMetadata } from "../../lib/site";
 import "../../styles/simplyAbuDhabi.css";
 
-export const metadata = {
-  title: "Simply Abu Dhabi",
-  description: "Bachir Oueida's features in Simply Abu Dhabi magazine.",
-};
+export const metadata = buildMetadata({
+  title: "Simply Abu Dhabi Magazine Features",
+  description:
+    "Features on Bachir Oueida and Los Angeles luxury real estate in Simply Abu Dhabi magazine, including The Century in Century City and The Book of Art & Culture.",
+  path: "/simply-abu-dhabi",
+});
 
 export default function SimplyAbuDhabiPage() {
   return (
     <div className="sad-page">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Simply Abu Dhabi", path: "/simply-abu-dhabi" },
+        ])}
+      />
       <div className="sad-container">
         <header className="sad-header">
           <h1>Simply Abu Dhabi</h1>
-          <p>Features from Simply Abu Dhabi magazine</p>
+          <p>
+            Features on Bachir Oueida and Los Angeles luxury real estate from Simply Abu Dhabi
+            magazine, including The Book of Art &amp; Culture, The Book of Icons, and print
+            features on The Century and the Hollywood sign.
+          </p>
         </header>
 
         <div className="sad-list">
@@ -31,6 +46,9 @@ export default function SimplyAbuDhabiPage() {
                 <figcaption className="sad-spread-caption">
                   <span className="sad-issue">{item.issue}</span>
                   <span className="sad-pages">{item.pages}</span>
+                  {item.spread.summary ? (
+                    <span className="sad-summary">{item.spread.summary}</span>
+                  ) : null}
                 </figcaption>
               </figure>
             ) : (

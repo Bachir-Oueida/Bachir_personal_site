@@ -51,14 +51,21 @@ export default function AgentProfile() {
                             <h1 className="agent-name">
                                 <span className="name-first">BACHIR</span>
                                 <span className="name-last">OUEIDA</span>
+                                <span className="sr-only"> | Beverly Hills luxury real estate agent at Douglas Elliman</span>
                             </h1>
                             <p className="agent-title">Top Beverly Hills Luxury Real Estate Agent</p>
                         </div>
 
                         <div className="agent-description">
                             <p className="description-highlight">
-                                Leading Beverly Hills luxury real estate with unmatched expertise, 
-                                exceptional service, and a proven track record of success.
+                                Bachir Oueida is a Beverly Hills luxury real estate agent with Douglas Elliman,
+                                representing buyers, sellers, landlords and investors in Beverly Hills, Bel Air,
+                                Holmby Hills, Century City, Malibu and across Los Angeles.
+                            </p>
+                            <p className="description-detail">
+                                Office: 150 El Camino Drive, Suite 300, Beverly Hills, CA 90212. Call{' '}
+                                <a href="tel:+13107227727">310.722.7727</a> or email{' '}
+                                <a href="mailto:bachir@oueida.com">bachir@oueida.com</a>.
                             </p>
                             <p className="description-detail">
                                 As a Top Beverly Hills Luxury Real Estate Agent, Bachir Oueida has acquired 

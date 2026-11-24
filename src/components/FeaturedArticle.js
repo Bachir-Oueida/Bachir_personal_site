@@ -1,6 +1,7 @@
 'use client';
 
 import Image from "next/image";
+import Link from "next/link";
 import "../styles/featuredArticle.css";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 
@@ -12,7 +13,7 @@ export default function FeaturedArticle() {
       <div className="featured-article-image relative">
         <Image
           src="/images/bg-century.png"
-          alt="Featured Article"
+          alt="The Century tower in Century City, Los Angeles"
           width={800}
           height={600}
         />
@@ -25,7 +26,12 @@ export default function FeaturedArticle() {
           <p className="featured-article-excerpt">
             The Westwood/Century City area owes much of its history to Edwin and Harold Sans, who not only sold the city the 375-acre plot of land that would become UCLA at a discounted rate in 1925 but also developed Westwood Village.
           </p>
-          <a href="#" className="global-btn-white">Read More</a>
+          <Link
+            href="/blog/matthew-perrys-20m-buy-of-bachir-oueidas-listing-was-westwood-century-citys-priciest-sale-of-2017"
+            className="global-btn-white"
+          >
+            Read More
+          </Link>
         </div>
       </div>
     </div>

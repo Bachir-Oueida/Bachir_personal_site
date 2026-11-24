@@ -96,8 +96,15 @@
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
+.sad-summary {
+  font-size: 0.9rem;
+  color: #555;
+  flex-basis: 100%;
+}
+
 .sad-spread-caption {
   display: flex;
+  flex-wrap: wrap;
   gap: 16px;
   align-items: center;
   margin-top: 16px;

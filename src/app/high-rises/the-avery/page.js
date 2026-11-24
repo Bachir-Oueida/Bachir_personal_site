@@ -1,16 +1,34 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
+import { buildMetadata } from '@/lib/site';
 import "../../../styles/highrise-avery.css";
+
+export const metadata = buildMetadata({
+  title: "The Avery: Luxury High-Rise Residences in San Francisco",
+  description:
+    "The Avery is a luxury glass high-rise in San Francisco designed by DMA with interiors by Clodagh Design, featuring Bay views, a 60-foot lap pool and an Equinox-curated fitness center. Inquire with Bachir Oueida.",
+  path: "/high-rises/the-avery",
+  image: "/images/highrises1.jpg",
+});
 
 export default function TheAveryPage() {
   return (
     <div className="avery-page">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "High Rises", path: "/high-rises" },
+          { name: "The Avery", path: "/high-rises/the-avery" },
+        ])}
+      />
       {/* Immersive Hero Section */}
       <section className="hero-section">
         <div className="hero-image-container">
           <Image
             src="/images/highrises1.jpg"
-            alt="The Avery - Century City"
+            alt="The Avery glass high-rise tower"
             fill
             className="hero-image"
             priority
@@ -25,31 +43,31 @@ export default function TheAveryPage() {
             <span className="title-line">THE</span>
             <span className="title-line main">AVERY</span>
           </h1>
-          <p className="hero-subtitle">Where Sky Meets Sophistication</p>
+          <p className="hero-subtitle">Luxury high-rise residences in San Francisco</p>
           
           <div className="hero-stats">
             <div className="stat">
-              <span className="stat-number">42</span>
-              <span className="stat-label">Floors</span>
+              <span className="stat-number">San Francisco</span>
+              <span className="stat-label">Location</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat">
-              <span className="stat-number">$3.5M+</span>
-              <span className="stat-label">Starting From</span>
+              <span className="stat-number">DMA</span>
+              <span className="stat-label">Architecture</span>
             </div>
             <div className="stat-divider"></div>
             <div className="stat">
-              <span className="stat-number">2025</span>
-              <span className="stat-label">Completion</span>
+              <span className="stat-number">Clodagh</span>
+              <span className="stat-label">Interior Design</span>
             </div>
           </div>
           
           <div className="hero-actions">
             <Link href="/contact" className="btn-primary">
-              Schedule Tour
+              Inquire About The Avery
             </Link>
             <Link href="/properties" className="btn-secondary">
-              View Residences
+              View Properties
             </Link>
           </div>
         </div>
@@ -67,18 +85,19 @@ export default function TheAveryPage() {
             <div className="intro-content">
               <h2>Architectural Excellence</h2>
               <p className="intro-lead">
-                The Avery redefines luxury living in the heart of Century City. This 42-story 
-                architectural masterpiece offers unparalleled sophistication with breathtaking 
-                360-degree views from downtown Los Angeles to the Pacific Ocean.
+                The Avery is a luxury residential tower in San Francisco, close to the offices of
+                some of the biggest companies in the world. Its sculpted glass exterior was designed by
+                the architecture firm DMA, with contemporary and expansive interiors by Clodagh Design.
+                Floor-to-ceiling windows take in panoramic views of San Francisco Bay and the city skyline.
               </p>
               <div className="intro-features">
                 <div className="feature-point">
                   <div className="feature-icon">🏗️</div>
-                  <span>Architectural Marvel</span>
+                  <span>Sculpted Glass Exterior</span>
                 </div>
                 <div className="feature-point">
                   <div className="feature-icon">🌆</div>
-                  <span>Panoramic Views</span>
+                  <span>Bay and Skyline Views</span>
                 </div>
                 <div className="feature-point">
                   <div className="feature-icon">🎯</div>
@@ -89,7 +108,7 @@ export default function TheAveryPage() {
             <div className="intro-image">
               <Image
                 src="/images/highrises2.jpg"
-                alt="The Avery Architecture"
+                alt="Glass facade of The Avery high-rise"
                 width={500}
                 height={600}
                 className="intro-img"
@@ -99,12 +118,12 @@ export default function TheAveryPage() {
         </div>
       </section>
 
-      {/* Residences Showcase */}
+      {/* Residence highlights */}
       <section className="residences-section">
         <div className="container">
           <div className="section-header">
-            <h2>Exceptional Residences</h2>
-            <p>Each home is a masterpiece of design and craftsmanship</p>
+            <h2>Residence Highlights</h2>
+            <p>Design details that define life at The Avery</p>
           </div>
           
           <div className="residences-grid">
@@ -112,15 +131,14 @@ export default function TheAveryPage() {
               <div className="residence-image">
                 <Image
                   src="/images/high-rises/avery/2.jpg"
-                  alt="Penthouse Suite"
+                  alt="Living space with floor-to-ceiling windows at The Avery"
                   width={600}
                   height={400}
                 />
                 <div className="residence-overlay">
                   <div className="residence-details">
-                    <h3>Penthouse Collection</h3>
-                    <p>$15M - $25M</p>
-                    <span className="residence-size">4,500 - 7,000 sq ft</span>
+                    <h3>Floor-to-Ceiling Windows</h3>
+                    <p>Panoramic views of San Francisco Bay and the city skyline</p>
                   </div>
                 </div>
               </div>
@@ -130,15 +148,14 @@ export default function TheAveryPage() {
               <div className="residence-image">
                 <Image
                   src="/images/high-rises/avery/1.jpg"
-                  alt="Sky Homes"
+                  alt="Contemporary interior designed by Clodagh at The Avery"
                   width={400}
                   height={300}
                 />
                 <div className="residence-overlay">
                   <div className="residence-details">
-                    <h3>Sky Homes</h3>
-                    <p>$5M - $12M</p>
-                    <span className="residence-size">2,000 - 3,500 sq ft</span>
+                    <h3>Clodagh Interiors</h3>
+                    <p>Contemporary, expansive design</p>
                   </div>
                 </div>
               </div>
@@ -148,49 +165,14 @@ export default function TheAveryPage() {
               <div className="residence-image">
                 <Image
                   src="/images/high-rises/avery/3.jpg"
-                  alt="Premium Studios"
+                  alt="Residence interior at The Avery"
                   width={400}
                   height={300}
                 />
                 <div className="residence-overlay">
                   <div className="residence-details">
-                    <h3>Premium Collection</h3>
-                    <p>$3.5M - $6M</p>
-                    <span className="residence-size">1,200 - 2,000 sq ft</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="residence-card">
-              <div className="residence-image">
-                <Image
-                  src="/images/high-rises/avery/4.jpg"
-                  alt="Premium Studios"
-                  width={400}
-                  height={300}
-                />
-                <div className="residence-overlay">
-                  <div className="residence-details">
-                    <h3>Premium Collection</h3>
-                    <p>$3.5M - $6M</p>
-                    <span className="residence-size">1,200 - 2,000 sq ft</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div className="residence-card">
-              <div className="residence-image">
-                <Image
-                  src="/images/high-rises/avery/6.jpg"
-                  alt="Premium Studios"
-                  width={400}
-                  height={300}
-                />
-                <div className="residence-overlay">
-                  <div className="residence-details">
-                    <h3>Premium Collection</h3>
-                    <p>$3.5M - $6M</p>
-                    <span className="residence-size">1,200 - 2,000 sq ft</span>
+                    <h3>Sculpted Glass Tower</h3>
+                    <p>Designed by DMA</p>
                   </div>
                 </div>
               </div>
@@ -204,7 +186,7 @@ export default function TheAveryPage() {
         <div className="amenities-background">
           <Image
             src="/images/highrises3.jpg"
-            alt="Luxury Amenities"
+            alt="High-rise tower amenities and skyline"
             fill
             className="amenities-bg"
           />
@@ -214,43 +196,31 @@ export default function TheAveryPage() {
         <div className="container">
           <div className="amenities-content">
             <h2>World-Class Amenities</h2>
-            <p>Experience luxury beyond imagination</p>
+            <p>Resort-style living at home</p>
             
             <div className="amenities-grid">
               <div className="amenity-item">
                 <div className="amenity-icon">🏊‍♂️</div>
-                <h3>Sky Pool & Spa</h3>
-                <p>75-foot infinity pool on the 30th floor with panoramic city views</p>
-              </div>
-              
-              <div className="amenity-item">
-                <div className="amenity-icon">🍽️</div>
-                <h3>Private Chef Service</h3>
-                <p>Michelin-starred dining experiences in your own residence</p>
-              </div>
-              
-              <div className="amenity-item">
-                <div className="amenity-icon">🚁</div>
-                <h3>Helipad Access</h3>
-                <p>Private helicopter landing for ultimate convenience</p>
-              </div>
-              
-              <div className="amenity-item">
-                <div className="amenity-icon">🎭</div>
-                <h3>Private Theater</h3>
-                <p>50-seat screening room with state-of-the-art technology</p>
+                <h3>60-Foot Lap Pool</h3>
+                <p>A full-length lap pool for daily swims</p>
               </div>
               
               <div className="amenity-item">
                 <div className="amenity-icon">🏋️‍♂️</div>
-                <h3>Wellness Center</h3>
-                <p>Complete fitness and spa facility with personal trainers</p>
+                <h3>Equinox-Curated Fitness</h3>
+                <p>Fitness center and yoga room curated by Equinox</p>
               </div>
               
               <div className="amenity-item">
-                <div className="amenity-icon">🌟</div>
-                <h3>Concierge Elite</h3>
-                <p>24/7 white-glove service for all your lifestyle needs</p>
+                <div className="amenity-icon">🌿</div>
+                <h3>Outdoor Terrace</h3>
+                <p>Outdoor terrace with barbecue for entertaining</p>
+              </div>
+              
+              <div className="amenity-item">
+                <div className="amenity-icon">🚗</div>
+                <h3>Valet Parking</h3>
+                <p>Valet parking with an electronic docking station</p>
               </div>
             </div>
           </div>
@@ -262,23 +232,19 @@ export default function TheAveryPage() {
         <div className="container">
           <div className="location-content">
             <div className="location-text">
-              <h2>Century City Excellence</h2>
+              <h2>San Francisco Location</h2>
               <p className="location-subtitle">
-                Positioned at the epicenter of Los Angeles&apos; most prestigious business district
+                Close to the offices of some of the biggest companies in the world
               </p>
               
               <div className="location-highlights">
                 <div className="highlight">
-                  <h4>Beverly Hills Adjacent</h4>
-                  <p>Minutes from Rodeo Drive and world-class shopping</p>
+                  <h3>Bay Views</h3>
+                  <p>Panoramic views of San Francisco Bay and the city skyline</p>
                 </div>
                 <div className="highlight">
-                  <h4>Business Hub</h4>
-                  <p>Walking distance to major entertainment studios and corporate headquarters</p>
-                </div>
-                <div className="highlight">
-                  <h4>Cultural Access</h4>
-                  <p>Close proximity to museums, theaters, and fine dining</p>
+                  <h3>Business Proximity</h3>
+                  <p>Minutes from the offices of leading global companies</p>
                 </div>
               </div>
               
@@ -291,7 +257,7 @@ export default function TheAveryPage() {
               <div className="location-map">
                 <Image
                   src="/images/high-rises/avery/1.jpg"
-                  alt="avery Location"
+                  alt="The Avery in San Francisco"
                   width={500}
                   height={400}
                   className="map-image"
@@ -311,11 +277,11 @@ export default function TheAveryPage() {
       <section className="final-cta">
         <div className="container">
           <div className="cta-content">
-            <h2>Elevate Your Lifestyle</h2>
-            <p>Join the exclusive community at The Avery</p>
+            <h2>Interested in The Avery?</h2>
+            <p>Contact Bachir Oueida at 310.722.7727 to learn more</p>
             <div className="cta-buttons">
               <Link href="/contact" className="btn-primary-large">
-                Schedule Private Tour
+                Contact Bachir
               </Link>
               <Link href="/properties" className="btn-outline-large">
                 View All Properties
@@ -326,4 +292,4 @@ export default function TheAveryPage() {
       </section>
     </div>
   );
-} 
+}

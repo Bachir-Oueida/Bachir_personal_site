@@ -1,4 +1,11 @@
 /* Banner Animation Styles */
+/* Keeps the previous global h1 look now that the banner text is not the page h1. */
+.banner-main-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
 .banner-content-wrapper {
     position: relative;
     z-index: 10;

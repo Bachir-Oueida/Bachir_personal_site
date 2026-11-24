@@ -2,20 +2,17 @@
 
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import communitiesData from '@/data/communities';
 import "../styles/communitiesModern.css";
+
+const communityHref = (community) =>
+  `/communities/${community.title.toLowerCase().replace(/\s+/g, '-')}`;
 
 export default function CommunitiesModern({ isFullPage = false }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
-  const router = useRouter();
-
-  const handleCommunityClick = (community) => {
-    const slug = community.title.toLowerCase().replace(/\s+/g, '-');
-    router.push(`/communities/${slug}`);
-  };
 
   useEffect(() => {
     setIsMounted(true);
@@ -58,21 +55,23 @@ export default function CommunitiesModern({ isFullPage = false }) {
     <section id="communities-modern" className="communities-modern" style={{padding: isFullPage ? '60px 0px' : '0px'}}>
       <div className="container">
         {/* Header Section - Only show on full page */}
-        {isFullPage && (
+        {isFullPage ? (
           <div className={`communities-header ${isMounted && isVisible ? 'animate-in' : ''}`}>
             <div className="header-badge">
               <span>EXCLUSIVE NEIGHBORHOODS</span>
             </div>
-            <h2 className="main-title">
-              Discover Los Angeles&apos; 
-              <span className="title-accent"> Premier Communities</span>
-            </h2>
+            <h1 className="main-title">
+              Los Angeles Luxury Communities
+              <span className="title-accent"> We Serve</span>
+            </h1>
             <p className="header-description">
-              From the glamour of Beverly Hills to the coastal luxury of Malibu, 
-              explore the most prestigious neighborhoods where I specialize in 
-              delivering exceptional real estate experiences.
+              Bachir Oueida is a Douglas Elliman luxury real estate agent serving buyers and
+              sellers in Beverly Hills, Bel Air, Holmby Hills, Trousdale Estates, Brentwood,
+              Pacific Palisades, Malibu and Marina del Rey. Call 310.722.7727.
             </p>
           </div>
+        ) : (
+          <h2 className="sr-only">Luxury real estate communities in Los Angeles</h2>
         )}
 
         {/* Featured Community */}
@@ -81,7 +80,7 @@ export default function CommunitiesModern({ isFullPage = false }) {
             <div className="featured-image">
               <Image
                 src={communitiesData[activeIndex].image}
-                alt={communitiesData[activeIndex].title}
+                alt={`${communitiesData[activeIndex].title} luxury real estate neighborhood, Los Angeles`}
                 fill
                 className="featured-bg"
               />
@@ -92,13 +91,13 @@ export default function CommunitiesModern({ isFullPage = false }) {
                 <p className="featured-description">
                   {communitiesData[activeIndex].description}
                 </p>
-                <button 
+                <Link
+                  href={communityHref(communitiesData[activeIndex])}
                   className="explore-button"
-                  onClick={() => handleCommunityClick(communitiesData[activeIndex])}
                 >
                   Explore Properties
                   <span className="button-arrow">→</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -107,19 +106,17 @@ export default function CommunitiesModern({ isFullPage = false }) {
         {/* Communities Grid */}
         <div className={`communities-grid ${isMounted && isVisible ? 'animate-in' : ''}`}>
           {communitiesData.map((community, index) => (
-            <div
-              key={index}
+            <Link
+              key={community.title}
+              href={communityHref(community)}
               className={`community-card ${index === activeIndex ? 'active' : ''}`}
-              onClick={() => {
-                setActiveIndex(index);
-                handleCommunityClick(community);
-              }}
               onMouseEnter={() => setActiveIndex(index)}
+              onFocus={() => setActiveIndex(index)}
             >
               <div className="card-image">
                 <Image
                   src={community.image}
-                  alt={community.title}
+                  alt={`${community.title} luxury real estate neighborhood, Los Angeles`}
                   fill
                   className="community-bg"
                 />
@@ -131,7 +128,7 @@ export default function CommunitiesModern({ isFullPage = false }) {
                   <span className="indicator-dot"></span>
                 </div>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
 
@@ -144,7 +141,7 @@ export default function CommunitiesModern({ isFullPage = false }) {
               <div className="stat-label">Premier Communities</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">$100M+</div>
+              <div className="stat-number">$500M+</div>
               <div className="stat-label">Properties Sold</div>
             </div>
             <div className="stat-item">
@@ -152,8 +149,8 @@ export default function CommunitiesModern({ isFullPage = false }) {
               <div className="stat-label">Years of Expertise</div>
             </div>
             <div className="stat-item">
-              <div className="stat-number">500+</div>
-              <div className="stat-label">Luxury Transactions</div>
+              <div className="stat-number">200+</div>
+              <div className="stat-label">Happy Clients</div>
             </div>
           </div>
         </div>
@@ -166,8 +163,8 @@ export default function CommunitiesModern({ isFullPage = false }) {
             <h3>Ready to Explore These Communities?</h3>
             <p>Let me guide you to your perfect home in Los Angeles&apos; most prestigious neighborhoods.</p>
             <div className="cta-buttons">
-              <button className="cta-primary">View All Properties</button>
-              <button className="cta-secondary">Schedule Consultation</button>
+              <Link href="/properties" className="cta-primary">View All Properties</Link>
+              <Link href="/contact" className="cta-secondary">Schedule Consultation</Link>
             </div>
           </div>
         </div>
@@ -175,4 +172,4 @@ export default function CommunitiesModern({ isFullPage = false }) {
       </div>
     </section>
   );
-} 
+}

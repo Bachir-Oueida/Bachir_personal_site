@@ -1,6 +1,7 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import Slider from "react-slick";
+import Link from "next/link";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import "../styles/highRiseSlider.css";
@@ -9,9 +10,6 @@ import image2 from "../../public/images/highrises2.jpg";
 import image3 from "../../public/images/highrises3.jpg";
 import Image from "next/image";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
-
-// Dynamically import the Slider component
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 export default function HighRiseSlider() {
   const [containerRef, containerVisible] = useScrollAnimation({ 
@@ -50,7 +48,7 @@ export default function HighRiseSlider() {
         <div className="slide">
           <div className="slide-content">
             <div className="slide-image-container">
-              <Image src={image1} alt="Slide Image" className="slide-image" />
+              <Image src={image1} alt="The Avery luxury high-rise tower" className="slide-image" />
             </div>
             <div className="slide-text">
               <h2 className="text-black">The Avery</h2>
@@ -67,7 +65,7 @@ export default function HighRiseSlider() {
                 curated fitness center and yoga room, outdoor terrace and
                 barbecue and valet parking with electronic docking station.
               </p>
-              <button className="slide-button global-btn">Learn More</button>
+              <Link href="/high-rises/the-avery" className="slide-button global-btn">Learn More</Link>
             </div>
           </div>
         </div>
@@ -97,7 +95,7 @@ export default function HighRiseSlider() {
         <div className="slide">
           <div className="slide-content">
             <div className="slide-image-container">
-              <Image src={image3} alt="Slide Image" className="slide-image" />
+              <Image src={image3} alt="The Century tower in Century City, Los Angeles" className="slide-image" />
             </div>
             <div className="slide-text">
               <h2 className="text-black">
@@ -107,7 +105,7 @@ export default function HighRiseSlider() {
               <p className="text-black text-justify pr-10">
               An elliptical masterpiece designed by world-renowned Robert A.M. Stern Architects ascends 42 stories into the skies of Century City. The Century boasts panoramic views stretching from downtown, to across the Santa Monica Mountains and the Pacific Ocean. Within this private four-acre enclave of lush gardens, calming water features with soaring mature pines, residences of unprecedented scale define the evolution of estate living. Every conceivable detail has been carefully thought through in creating true West Coast elegance. It is a lifestyle never before realized in Los Angeles.
               </p>
-              <button className="slide-button global-btn">Learn More</button>
+              <Link href="/high-rises/the-century" className="slide-button global-btn">Learn More</Link>
             </div>
           </div>
         </div>

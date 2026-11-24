@@ -2,6 +2,12 @@ import Image from 'next/image';
 import Link from 'next/link';
 import "../../../styles/highrise-royal-atlantis.css";
 
+// This page is not linked from the site navigation, so it is kept out of search indexes.
+export const metadata = {
+  title: "Royal Atlantis Residences",
+  robots: { index: false, follow: true },
+};
+
 export default function RoyalAtlantisPage() {
   return (
     <div className="royal-atlantis-page">

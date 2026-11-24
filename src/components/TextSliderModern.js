@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import dynamic from "next/dynamic";
+import Slider from "react-slick";
+import Link from "next/link";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Image from "next/image";
@@ -12,9 +13,6 @@ import "../styles/textSliderModern.css";
 import image1 from "../../public/images/slider1.jpg";
 import image2 from "../../public/images/slider2.jpg";
 import image3 from "../../public/images/slider3.jpeg";
-
-// Dynamically import the Slider component
-const Slider = dynamic(() => import("react-slick"), { ssr: false });
 
 const propertyData = [
   {
@@ -184,10 +182,10 @@ export default function TextSliderModern() {
                       </div> */}
 
                       <div className="property-actions">
-                        <a href={property.link} className="action-btn primary">
+                        <Link href={property.link} className="action-btn primary">
                           View Details
                           <span className="btn-arrow">→</span>
-                        </a>
+                        </Link>
                         {/* <button className="action-btn secondary">
                           Schedule Tour
                         </button> */}

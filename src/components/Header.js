@@ -51,7 +51,7 @@ export default function Header() {
       hasDropdown: true,
       dropdownItems: [
         { name: 'About Bachir', path: '/about' },
-        { name: 'News', path: '/blogs' }
+        { name: 'News', path: '/blog' }
       ] 
     },
     { 
@@ -71,8 +71,8 @@ export default function Header() {
       path: '/high-rises',
       hasDropdown: true,
       dropdownItems: [
+        { name: 'All High Rises', path: '/high-rises' },
         { name: 'The Avery', path: '/high-rises/the-avery' },
-        // { name: 'Royal Atlantis', path: '/high-rises/royal-atlantis' },
         { name: 'The Century', path: '/high-rises/the-century' }
       ] 
     },
@@ -165,8 +165,9 @@ export default function Header() {
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                       </button>
-                      {activeDropdown === index && (
-                        <ul className="absolute left-0 mt-2 w-48 bg-white shadow-lg py-1 z-50">
+                      {/* Always rendered so crawlers can see the links; hidden until opened. */}
+                      {(
+                        <ul className={`absolute left-0 mt-2 w-48 bg-white shadow-lg py-1 z-50 ${activeDropdown === index ? '' : 'hidden'}`}>
                           {item.dropdownItems.map((dropdownItem, dropdownIndex) => (
                             <li key={dropdownIndex}>
                               <Link 
@@ -231,8 +232,8 @@ export default function Header() {
         </div>
 
         {/* Mobile Menu */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden mt-4 bg-white/95 backdrop-blur-md rounded-lg shadow-lg h-screen">
+        {(
+          <div className={`lg:hidden mt-4 bg-white/95 backdrop-blur-md rounded-lg shadow-lg h-screen ${mobileMenuOpen ? '' : 'hidden'}`}>
             <nav className="py-4">
               <ul className="space-y-2">
                 {navItems.map((item, index) => (
@@ -253,8 +254,8 @@ export default function Header() {
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                           </svg>
                         </button>
-                        {activeDropdown === index && (
-                          <ul className="pl-4 bg-gray-50">
+                        {(
+                          <ul className={`pl-4 bg-gray-50 ${activeDropdown === index ? '' : 'hidden'}`}>
                             {item.dropdownItems.map((dropdownItem, dropdownIndex) => (
                               <li key={dropdownIndex}>
                                 <Link 

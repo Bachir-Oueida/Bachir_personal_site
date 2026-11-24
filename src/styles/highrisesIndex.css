@@ -1,0 +1,108 @@
+.highrises-index {
+  padding: 140px 0 80px;
+  background: #f8f9fa;
+  min-height: 70vh;
+}
+
+.highrises-index-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.highrises-index-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 50px;
+}
+
+.highrises-index-header h1 {
+  font-size: 2.5rem;
+  color: #2c3e50;
+  margin-bottom: 16px;
+}
+
+.highrises-index-header p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.highrises-index-header a {
+  color: #b8941f;
+  text-decoration: underline;
+}
+
+.highrises-index-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.highrises-index-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.highrises-index-image {
+  display: block;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.highrises-index-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.highrises-index-body {
+  padding: 28px;
+}
+
+.highrises-index-place {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #b8941f;
+  margin-bottom: 8px;
+}
+
+.highrises-index-body h2 {
+  font-size: 1.8rem;
+  color: #2c3e50;
+  margin-bottom: 12px;
+}
+
+.highrises-index-body h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.highrises-index-body p {
+  color: #555;
+  line-height: 1.7;
+}
+
+.highrises-index-link {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 12px 28px;
+  border-radius: 50px;
+  background: #000;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 768px) {
+  .highrises-index-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .highrises-index-header h1 {
+    font-size: 2rem;
+  }
+}

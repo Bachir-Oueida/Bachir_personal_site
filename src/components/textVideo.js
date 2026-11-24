@@ -31,11 +31,10 @@ export default function TextVideo() {
             controls 
             poster="/images/bg-century.png"
             className="video-player"
-            autoPlay
-            loop
-            muted
+            preload="none"
+            playsInline
           >
-            Your browser does not support the video tag.
+            Video tour of The Century, a 42-story luxury tower in Century City, Los Angeles.
           </video>
         </div>
         <div 

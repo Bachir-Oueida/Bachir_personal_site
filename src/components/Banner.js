@@ -13,7 +13,7 @@ export default function Banner() {
     {
       topText: "EXCEPTIONAL",
       mainText: "REPRESENTATION",
-      description: "Find your Dream Home. Douglas Elliman Real Estate.",
+      description: "Bachir Oueida is a Douglas Elliman luxury real estate agent in Beverly Hills, representing buyers, sellers and investors in Beverly Hills, Bel Air, Century City and Malibu. Call 310.722.7727.",
       buttonText: "View Exclusive Properties",
       buttonLink: "/properties"
     },
@@ -86,9 +86,9 @@ export default function Banner() {
               ? 'opacity-0 transform translate-x-16 rotate-3 scale-110' 
               : 'opacity-100 transform translate-x-0 rotate-0 scale-100'
           }`} style={{ transitionDelay: isAnimating ? '100ms' : '400ms' }}>
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider animate-text-glow">
+            <p className="banner-main-text text-5xl md:text-7xl lg:text-8xl font-bold tracking-wider animate-text-glow">
               {currentContent.mainText}
-            </h1>
+            </p>
           </div>
           
           {/* Description */}

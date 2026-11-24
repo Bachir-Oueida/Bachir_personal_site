@@ -1,17 +1,56 @@
 import Image from 'next/image';
 import ContactPageForm from '@/components/ContactPageForm';
 import SocialLinks from '@/components/SocialLinks';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema, faqSchema } from '@/lib/schema';
+import { buildMetadata } from '@/lib/site';
 import "../../styles/contact.css";
+
+export const metadata = buildMetadata({
+  title: "Contact Bachir Oueida, Beverly Hills Real Estate Agent",
+  description:
+    "Contact Bachir Oueida of Douglas Elliman: 150 El Camino Drive, Suite 300, Beverly Hills, CA 90212. Call 310.722.7727 or email bachir@oueida.com to buy, sell or lease luxury property.",
+  path: "/contact",
+});
+
+const faqs = [
+  {
+    question: "How quickly do you respond to inquiries?",
+    answer: "I respond to all inquiries within 24 hours.",
+  },
+  {
+    question: "Do you offer virtual consultations?",
+    answer:
+      "Yes, I offer virtual consultations via video call for your convenience, especially for initial discussions.",
+  },
+  {
+    question: "What areas do you specialize in?",
+    answer:
+      "I specialize in Beverly Hills, Malibu, Bel Air, Holmby Hills, Century City and other prestigious Los Angeles neighborhoods.",
+  },
+  {
+    question: "Is there a consultation fee?",
+    answer:
+      "Initial consultations are complimentary. I believe in building relationships and understanding your needs first.",
+  },
+];
 
 export default function ContactPage() {
   return (
     <div className="contact-page">
+      <JsonLd data={faqSchema(faqs)} />
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "Contact", path: "/contact" },
+        ])}
+      />
       {/* Hero Section */}
       <section className="contact-hero">
         <div className="contact-hero-background">
           <Image
             src="/images/highrises1.jpg"
-            alt="Los Angeles Skyline"
+            alt="Los Angeles skyline with high-rise towers"
             fill
             className="hero-bg-image"
             priority
@@ -20,10 +59,17 @@ export default function ContactPage() {
         </div>
         <div className="container">
           <div className="hero-content">
-            <h1 className="hero-title">Get In Touch</h1>
+            <h1 className="hero-title">Contact Bachir Oueida</h1>
             <p className="hero-subtitle">
-              Ready to find your dream property or discuss your real estate needs?
+              Beverly Hills luxury real estate agent with Douglas Elliman.
             </p>
+            <div className="hero-description">
+              <p>
+                Call <a href="tel:+13107227727">310.722.7727</a>, email{' '}
+                <a href="mailto:bachir@oueida.com">bachir@oueida.com</a> or visit 150 El Camino
+                Drive, Suite 300, Beverly Hills, CA 90212.
+              </p>
+            </div>
             <div className="hero-description">
               <p>
                 Let&apos;s start a conversation about how I can help you achieve your 
@@ -131,9 +177,12 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <button className="schedule-button">
+              <a
+                className="schedule-button"
+                href="mailto:bachir@oueida.com?subject=Appointment%20request"
+              >
                 Schedule an Appointment
-              </button>
+              </a>
             </div>
 
             <div className="location-map">
@@ -161,25 +210,12 @@ export default function ContactPage() {
           </div>
           
           <div className="faq-grid">
-            <div className="faq-item">
-              <h4>How quickly do you respond to inquiries?</h4>
-              <p>I respond to all inquiries within 2-4 hours during business hours, and within 24 hours on weekends.</p>
-            </div>
-            
-            <div className="faq-item">
-              <h4>Do you offer virtual consultations?</h4>
-              <p>Yes, I offer virtual consultations via video call for your convenience, especially for initial discussions.</p>
-            </div>
-            
-            <div className="faq-item">
-              <h4>What areas do you specialize in?</h4>
-              <p>I specialize in Beverly Hills, Malibu, Bel Air, Holmby Hills, and other prestigious Los Angeles neighborhoods.</p>
-            </div>
-            
-            <div className="faq-item">
-              <h4>Is there a consultation fee?</h4>
-              <p>Initial consultations are complimentary. I believe in building relationships and understanding your needs first.</p>
-            </div>
+            {faqs.map((faq) => (
+              <div className="faq-item" key={faq.question}>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

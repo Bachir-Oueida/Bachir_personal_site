@@ -1,10 +1,28 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import JsonLd from '@/components/JsonLd';
+import { breadcrumbSchema } from '@/lib/schema';
+import { buildMetadata } from '@/lib/site';
 import "../../../styles/highrise-century.css";
+
+export const metadata = buildMetadata({
+  title: "The Century, Century City Luxury Condos & Penthouses",
+  description:
+    "The Century is a 42-story Robert A.M. Stern tower in Century City, Los Angeles. Bachir Oueida of Douglas Elliman has closed 100+ sales there, including a record $39.1M penthouse. Inquire today.",
+  path: "/high-rises/the-century",
+  image: "/images/bg-century.png",
+});
 
 export default function TheCenturyPage() {
   return (
     <div className="century-page">
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: "Home", path: "/" },
+          { name: "High Rises", path: "/high-rises" },
+          { name: "The Century", path: "/high-rises/the-century" },
+        ])}
+      />
       {/* Hero Section - Matching The Avery Design */}
       <section className="hero-section">
         <div className="hero-image-container">

@@ -52,7 +52,7 @@ export default function PropertyCard({ property }) {
         </div>
 
         <div className="property-info">
-          <h3 className="property-title">{property.title}</h3>
+          <h2 className="property-title">{property.title}</h2>
 
           {isComingSoon ? (
             property.address ? (

@@ -43,6 +43,7 @@ export default function TestimonialsShowcase({ testimonials }) {
           <h1 className="testimonials-title">
             <span className="title-kicker">From</span>
             <span className="title-main">Clients</span>
+            <span className="sr-only"> of Bachir Oueida, Beverly Hills luxury real estate agent</span>
           </h1>
           <p className="testimonials-lead">
             Buyers, sellers, and residents who have worked with Bachir Oueida.

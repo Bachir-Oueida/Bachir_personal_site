@@ -10,7 +10,7 @@ export default function CommunityDetail({ community }) {
         <div className="community-hero-background">
           <Image
             src={community.image}
-            alt={community.title}
+            alt={`${community.title} luxury real estate neighborhood, Los Angeles`}
             fill
             className="hero-bg-image"
             priority
@@ -85,37 +85,37 @@ export default function CommunityDetail({ community }) {
           <div className="features-grid">
             <div className="feature-item">
               <div className="feature-icon">🏛️</div>
-              <h4>Architectural Excellence</h4>
+              <h3>Architectural Excellence</h3>
               <p>Stunning homes featuring diverse architectural styles from Mediterranean villas to contemporary masterpieces.</p>
             </div>
             
             <div className="feature-item">
               <div className="feature-icon">📍</div>
-              <h4>Prime Location</h4>
+              <h3>Prime Location</h3>
               <p>Strategic location providing easy access to Beverly Hills, Century City, and downtown Los Angeles.</p>
             </div>
             
             <div className="feature-item">
               <div className="feature-icon">🛡️</div>
-              <h4>Security & Privacy</h4>
+              <h3>Security & Privacy</h3>
               <p>Gated communities and private estates offering the ultimate in security and discretion.</p>
             </div>
             
             <div className="feature-item">
               <div className="feature-icon">🎓</div>
-              <h4>Top Schools</h4>
+              <h3>Top Schools</h3>
               <p>Access to some of the most prestigious public and private schools in Los Angeles.</p>
             </div>
             
             <div className="feature-item">
               <div className="feature-icon">🛍️</div>
-              <h4>Luxury Shopping</h4>
+              <h3>Luxury Shopping</h3>
               <p>Close proximity to Rodeo Drive, Beverly Center, and other world-class shopping destinations.</p>
             </div>
             
             <div className="feature-item">
               <div className="feature-icon">🍽️</div>
-              <h4>Fine Dining</h4>
+              <h3>Fine Dining</h3>
               <p>Home to award-winning restaurants and exclusive dining establishments.</p>
             </div>
           </div>

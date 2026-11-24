@@ -31,6 +31,7 @@ const publications = [
       width: 1024,
       height: 631,
       alt: "Simply Abu Dhabi Book 25, pages 36 and 37: Hollywood sign spread",
+      summary: "A two-page feature in Simply Abu Dhabi, Book 25 (pages 36-37), featuring the Hollywood sign.",
     },
   },
   {
@@ -44,6 +45,7 @@ const publications = [
       width: 1024,
       height: 631,
       alt: "Simply Abu Dhabi Book 23, pages 30 and 31: The Century feature spread",
+      summary: "A two-page feature in Simply Abu Dhabi, Book 23 (pages 30-31), on The Century in Century City, Los Angeles.",
     },
   },
 ];

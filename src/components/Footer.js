@@ -1,6 +1,24 @@
 import Image from "next/image";
+import Link from "next/link";
 import SocialLinks from "./SocialLinks";
 import "../styles/Footer.css";
+
+const footerLinks = [
+  { label: "About", href: "/about" },
+  { label: "Properties", href: "/properties" },
+  { label: "For Sale", href: "/properties/sale" },
+  { label: "For Lease", href: "/properties/lease" },
+  { label: "Coming Soon", href: "/properties/coming-soon" },
+  { label: "Sold", href: "/properties/sold" },
+  { label: "High Rises", href: "/high-rises" },
+  { label: "The Century", href: "/high-rises/the-century" },
+  { label: "The Avery", href: "/high-rises/the-avery" },
+  { label: "Communities", href: "/communities" },
+  { label: "Testimonials", href: "/testimonials" },
+  { label: "News", href: "/blog" },
+  { label: "Simply Abu Dhabi", href: "/simply-abu-dhabi" },
+  { label: "Contact", href: "/contact" },
+];
 
 export default function Footer() {
   return (
@@ -11,7 +29,7 @@ export default function Footer() {
           {/* First Column - Company Info & Map */}
           <div className="footer-column">
             <div className="footer-logo">
-              <h1>Bachir Oueida</h1>
+              <p className="footer-brand">Bachir Oueida</p>
             </div>
             <Image
               src="/logos/douglas-elliman-white.png"
@@ -72,6 +90,17 @@ export default function Footer() {
             </div>
           </div>
         </div>
+
+        {/* Site navigation */}
+        <nav className="footer-nav" aria-label="Footer">
+          <ul>
+            {footerLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href}>{link.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Second Row - Copyright */}
         <div className="footer-bottom">

@@ -1,5 +1,3 @@
-'use client';
-
 import Image from "next/image";
 import Link from "next/link";
 import { getAllBlogs, formatDate } from "../utils/blogUtils";
@@ -12,7 +10,7 @@ export default function BlogList() {
     <div className="blog-list">
       <div className="container mx-auto">
         <div className="blog-list-header">
-          <h2>Latest Articles</h2>
+          <h1>Latest Articles</h1>
           <p>Insights and expertise from the luxury real estate market</p>
         </div>
         
@@ -60,7 +58,7 @@ export default function BlogList() {
                 </div>
                 
                 <Link href={`/blog/${blog.slug}`} className="blog-read-more">
-                  Read More →
+                  Read More â†’
                 </Link>
               </div>
             </article>

@@ -558,6 +558,8 @@
 }
 
 .schedule-button {
+  display: inline-block;
+  text-decoration: none;
   padding: 18px 35px;
   background: linear-gradient(135deg, #d4af37 0%, #b8941f 100%);
   color: white;
@@ -674,7 +676,7 @@
   transform: translateY(-5px);
 }
 
-.faq-item h4 {
+.faq-item h3 {
   font-size: 1.3rem;
   font-weight: 700;
   color: #2c3e50;

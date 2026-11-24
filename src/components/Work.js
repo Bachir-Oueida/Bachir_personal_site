@@ -1,5 +1,6 @@
 'use client';
 
+import Link from "next/link";
 import "../styles/work.css";
 import { useScrollAnimation } from "../hooks/useScrollAnimation";
 
@@ -14,18 +15,18 @@ export default function Work() {
     <section ref={sectionRef} className="work-section">
       <div className="work-overlay">
         <div className="work-content">
-          <h1 
+          <h2 
             ref={titleRef}
             className={`work-title slide-in-down stagger-delay-1 ${titleVisible ? 'animate' : ''}`}
           >
             WORK WITH US
-          </h1>
-          <h2 
+          </h2>
+          <h3 
             ref={subtitleRef}
             className={`work-subtitle f-italic fade-in-up stagger-delay-2 ${subtitleVisible ? 'animate' : ''}`}
           >
             We offer the highest level of expertise, service, and integrity.
-          </h2>
+          </h3>
           <p 
             ref={descRef}
             className={`work-description text-reveal stagger-delay-3 ${descVisible ? 'animate' : ''}`}
@@ -41,9 +42,9 @@ export default function Work() {
             ref={buttonRef}
             className={`work-button-container bounce-in stagger-delay-4 ${buttonVisible ? 'animate' : ''}`}
           >
-            <a href="#" className="work-button global-btn">
+            <Link href="/contact" className="work-button global-btn">
               Contact Us
-            </a>
+            </Link>
           </div>
         </div>
       </div>

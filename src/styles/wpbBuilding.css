@@ -1617,6 +1617,12 @@
   color: rgba(255, 255, 255, 0.92);
 }
 
+/* Full-bleed sections sit flush with the sections around them on these pages */
+.wpb-page--edgeworth .wpb-full,
+.wpb-page--shorecrest .wpb-full {
+  margin: 0;
+}
+
 @media (max-width: 900px) {
   .wpb-page--shorecrest .wpb-lockup-building {
     height: 60px;

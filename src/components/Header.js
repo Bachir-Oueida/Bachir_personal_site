@@ -77,6 +77,16 @@ export default function Header() {
       ] 
     },
     {
+      name: 'West Palm Beach',
+      path: '/west-palm-beach/edgeworth',
+      hasDropdown: true,
+      dropdownItems: [
+        { name: 'Edgeworth', path: '/west-palm-beach/edgeworth' },
+        { name: 'South Flagler House', path: '/west-palm-beach/south-flagler-house' },
+        { name: 'Shorecrest', path: '/west-palm-beach/shorecrest' },
+      ]
+    },
+    {
       name: 'Communities',
       path: '/communities',
       hasDropdown: false
@@ -167,7 +177,7 @@ export default function Header() {
                       </button>
                       {/* Always rendered so crawlers can see the links; hidden until opened. */}
                       {(
-                        <ul className={`absolute left-0 mt-2 w-48 bg-white shadow-lg py-1 z-50 ${activeDropdown === index ? '' : 'hidden'}`}>
+                        <ul className={`absolute left-0 mt-2 w-max min-w-48 bg-white shadow-lg py-1 z-50 ${activeDropdown === index ? '' : 'hidden'}`}>
                           {item.dropdownItems.map((dropdownItem, dropdownIndex) => (
                             <li key={dropdownIndex}>
                               <Link 

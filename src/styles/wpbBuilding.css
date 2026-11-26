@@ -1,0 +1,1624 @@
+/* Co-broker building pages (West Palm Beach). Shared layout for Related Ross buildings.
+   Direction: quiet, editorial, image-led. Soft tints (sand, sea glass, mist) on light sections,
+   a deep teal panel for the inquiry block where the white logos sit.
+   Exact brand hex values are approximations until the brand color sheet is supplied. */
+
+.wpb-page {
+  --wpb-ink: #1c2a30;
+  --wpb-body: #34444b;
+  --wpb-muted: #5d6b71;
+  --wpb-sand: #f5f0e6;
+  --wpb-sea: #e3eeea;
+  --wpb-mist: #e2eaee;
+  --wpb-deep: #14252c;
+  --wpb-line: rgba(28, 42, 48, 0.14);
+  --wpb-serif: var(--font-playfair-display), Georgia, serif;
+  --wpb-pad: clamp(24px, 6vw, 96px);
+  --wpb-max: 1360px;
+  color: var(--wpb-ink);
+  background: #fff;
+  font-size: 1.0625rem;
+  line-height: 1.8;
+  overflow-x: clip;
+}
+
+/* The site sets h1 to h3 in capitals. This page uses Title Case headlines. */
+.wpb-page h1,
+.wpb-page h2,
+.wpb-page h3 {
+  font-family: var(--wpb-serif);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  color: inherit;
+  line-height: 1.15;
+  text-align: inherit;
+}
+
+.wpb-page img {
+  max-width: 100%;
+}
+
+.wpb-title {
+  font-size: clamp(1.9rem, 3vw, 2.85rem);
+  margin-bottom: 28px;
+}
+
+.wpb-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.4;
+  margin-top: 22px;
+}
+
+.wpb-title--small {
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  margin-bottom: 20px;
+}
+
+.wpb-body {
+  font-weight: 300;
+  color: var(--wpb-body);
+  margin-bottom: 20px;
+}
+
+.wpb-body:last-child {
+  margin-bottom: 0;
+}
+
+.wpb-body--small {
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+
+.wpb-body--lead {
+  font-family: var(--wpb-serif);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.75;
+  color: var(--wpb-ink);
+}
+
+.wpb-eyebrow {
+  font-family: var(--wpb-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--wpb-muted);
+  margin-bottom: 28px;
+}
+
+.wpb-eyebrow::before {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 56px;
+  background: var(--wpb-muted);
+  opacity: 0.5;
+  margin: 0 auto 24px;
+}
+
+/* Buttons */
+.wpb-cta,
+.wpb-submit {
+  display: inline-block;
+  padding: 16px 38px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.wpb-cta:hover,
+.wpb-submit:hover {
+  background: #fff;
+  color: var(--wpb-ink);
+}
+
+.wpb-cta:focus-visible,
+.wpb-submit:focus-visible,
+.wpb-page a:focus-visible,
+.wpb-field input:focus-visible,
+.wpb-field textarea:focus-visible {
+  outline: 2px solid #9fc4b8;
+  outline-offset: 3px;
+}
+
+/* Brand lockup (building logo and Related Ross logo, white on dark) */
+.wpb-lockup {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.wpb-lockup-building {
+  height: 62px;
+  width: auto;
+}
+
+.wpb-lockup-rule {
+  width: 1px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.wpb-lockup-ross {
+  height: 36px;
+  width: auto;
+}
+
+/* Hero */
+.wpb-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  color: #fff;
+  overflow: hidden;
+  background: var(--wpb-deep);
+}
+
+.wpb-hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.wpb-hero-img {
+  object-fit: cover;
+}
+
+.wpb-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(10, 20, 24, 0.72) 0%, rgba(10, 20, 24, 0.35) 22%, rgba(10, 20, 24, 0) 42%),
+    linear-gradient(to top, rgba(10, 20, 24, 0.78) 0%, rgba(10, 20, 24, 0.1) 52%, rgba(10, 20, 24, 0) 70%);
+  pointer-events: none;
+}
+
+.wpb-hero .wpb-hero-lockup {
+  position: absolute;
+  top: 118px; /* clears the fixed site header */
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--wpb-pad));
+}
+
+.wpb-hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--wpb-pad) clamp(56px, 9vh, 96px);
+  max-width: 1100px;
+}
+
+.wpb-hero-tagline {
+  font-family: var(--wpb-serif);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  margin-bottom: 18px;
+  opacity: 0.92;
+}
+
+.wpb-hero-title {
+  font-size: clamp(2.7rem, 6.2vw, 5.4rem);
+  line-height: 1.04;
+  max-width: 15ch;
+  margin-bottom: 22px;
+}
+
+.wpb-hero-support {
+  font-weight: 300;
+  font-size: clamp(1.02rem, 1.4vw, 1.2rem);
+  letter-spacing: 0.03em;
+  margin-bottom: 40px;
+  max-width: 44ch;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wpb-hero-content,
+  .wpb-hero .wpb-hero-lockup {
+    animation: wpb-rise 1.1s ease both;
+  }
+
+  .wpb-hero .wpb-hero-lockup {
+    animation-name: wpb-fade;
+  }
+
+  @keyframes wpb-rise {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes wpb-fade {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Key facts */
+.wpb-facts {
+  background: var(--wpb-sand);
+  padding: clamp(56px, 7vw, 96px) var(--wpb-pad);
+}
+
+.wpb-highlights,
+.wpb-details {
+  max-width: var(--wpb-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wpb-highlights {
+  list-style: none;
+  padding: 0;
+  margin-top: 0;
+  margin-bottom: clamp(40px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.wpb-highlight {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 6px 28px;
+  border-left: 1px solid var(--wpb-line);
+}
+
+.wpb-highlight:first-child {
+  border-left: 0;
+  padding-left: 0;
+}
+
+.wpb-highlight-value {
+  font-family: var(--wpb-serif);
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.1;
+}
+
+.wpb-highlight-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wpb-muted);
+}
+
+.wpb-details {
+  margin-top: 0;
+  margin-bottom: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 72px;
+  border-top: 1px solid var(--wpb-line);
+}
+
+.wpb-detail {
+  display: grid;
+  grid-template-columns: 130px 1fr;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--wpb-line);
+}
+
+.wpb-detail dt {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wpb-muted);
+  padding-top: 5px;
+}
+
+.wpb-detail dd {
+  margin: 0;
+  font-weight: 300;
+  color: var(--wpb-body);
+  line-height: 1.7;
+}
+
+/* Intro */
+.wpb-intro {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: clamp(80px, 10vw, 140px) var(--wpb-pad) clamp(40px, 6vw, 80px);
+  text-align: center;
+  scroll-margin-top: 100px;
+}
+
+/* Split sections: text and media side by side, alternating */
+.wpb-split {
+  max-width: var(--wpb-max);
+  margin: 0 auto;
+  padding: clamp(56px, 8vw, 112px) var(--wpb-pad);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(24px, 3vw, 48px);
+  align-items: center;
+}
+
+.wpb-split-text {
+  grid-column: 1 / span 5;
+  grid-row: 1;
+  max-width: 520px;
+}
+
+.wpb-split .wpb-media-set {
+  grid-column: 6 / span 7;
+  grid-row: 1;
+}
+
+.wpb-split--flip .wpb-split-text {
+  grid-column: 8 / span 5;
+}
+
+.wpb-split--flip .wpb-media-set {
+  grid-column: 1 / span 7;
+}
+
+/* Media sets */
+.wpb-media-set {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.wpb-media {
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+  background: var(--wpb-mist);
+}
+
+.wpb-media-img {
+  object-fit: cover;
+  transition: transform 1.2s ease;
+}
+
+.wpb-media:hover .wpb-media-img {
+  transform: scale(1.03);
+}
+
+.wpb-media-set--1 .wpb-media--1 {
+  grid-column: 1 / -1;
+  aspect-ratio: 3 / 2;
+}
+
+.wpb-media-set--2 .wpb-media--1 {
+  grid-column: 1 / span 9;
+  aspect-ratio: 3 / 2;
+}
+
+.wpb-media-set--2 .wpb-media--2 {
+  grid-column: 6 / span 7;
+  grid-row: 2;
+  aspect-ratio: 4 / 3;
+  margin-top: -16%;
+  border: 10px solid #fff;
+  z-index: 1;
+}
+
+.wpb-split--flip .wpb-media-set--2 .wpb-media--1 {
+  grid-column: 4 / span 9;
+}
+
+.wpb-split--flip .wpb-media-set--2 .wpb-media--2 {
+  grid-column: 1 / span 7;
+}
+
+.wpb-media-set--3 .wpb-media--1 {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.wpb-media-set--3 .wpb-media--2,
+.wpb-media-set--3 .wpb-media--3 {
+  grid-column: span 6;
+  aspect-ratio: 4 / 3;
+}
+
+/* Full-bleed image sections with an overlapping text card */
+.wpb-full {
+  position: relative;
+  height: min(88vh, 880px);
+  min-height: 560px;
+  margin: clamp(32px, 5vw, 64px) 0;
+}
+
+.wpb-full-media {
+  position: absolute;
+  inset: 0;
+}
+
+.wpb-full-img {
+  object-fit: cover;
+}
+
+.wpb-full::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(10, 20, 24, 0.28), rgba(10, 20, 24, 0) 55%);
+  pointer-events: none;
+}
+
+.wpb-full-card {
+  position: absolute;
+  z-index: 1;
+  left: var(--wpb-pad);
+  bottom: clamp(32px, 6vw, 72px);
+  width: min(500px, calc(100% - 2 * var(--wpb-pad)));
+  padding: clamp(32px, 4vw, 52px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+}
+
+/* Statement sections: centered text on a soft tint */
+.wpb-statement {
+  padding: clamp(80px, 10vw, 140px) var(--wpb-pad);
+  text-align: center;
+}
+
+.wpb-statement--sand {
+  background: var(--wpb-sand);
+}
+
+.wpb-statement--sea {
+  background: var(--wpb-sea);
+}
+
+.wpb-statement .wpb-title {
+  margin-bottom: 36px;
+}
+
+.wpb-statement .wpb-title::after {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wpb-statement .wpb-body {
+  max-width: 780px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Design team */
+.wpb-team {
+  max-width: var(--wpb-max);
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 128px) var(--wpb-pad);
+}
+
+.wpb-team-head {
+  margin-bottom: clamp(32px, 4vw, 56px);
+}
+
+.wpb-team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.wpb-team-card {
+  border-top: 1px solid var(--wpb-line);
+  padding-top: 28px;
+}
+
+.wpb-team-role {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--wpb-muted);
+  margin-bottom: 12px;
+}
+
+.wpb-team-name {
+  font-size: clamp(1.35rem, 1.8vw, 1.7rem);
+  line-height: 1.25;
+  margin-bottom: 18px;
+}
+
+/* Related Ross */
+.wpb-ross {
+  background: var(--wpb-sea);
+  padding: clamp(72px, 9vw, 128px) var(--wpb-pad);
+}
+
+.wpb-ross-inner {
+  max-width: var(--wpb-max);
+  margin: 0 auto;
+}
+
+.wpb-ross-logo {
+  display: block;
+  height: 46px;
+  width: auto;
+  margin-bottom: clamp(40px, 5vw, 64px);
+}
+
+.wpb-ross-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(32px, 6vw, 96px);
+}
+
+/* Inquiry */
+.wpb-inquire {
+  background: var(--wpb-deep);
+  color: #fff;
+  padding: clamp(72px, 9vw, 128px) var(--wpb-pad);
+  scroll-margin-top: 80px;
+}
+
+.wpb-inquire-grid {
+  max-width: var(--wpb-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(40px, 7vw, 112px);
+}
+
+.wpb-inquire-lockup {
+  margin-bottom: clamp(40px, 5vw, 64px);
+  flex-wrap: wrap;
+}
+
+.wpb-inquire-exclusive {
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 24px;
+}
+
+.wpb-title--light {
+  color: #fff;
+}
+
+.wpb-inquire-note {
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.78);
+  max-width: 44ch;
+}
+
+.wpb-agent {
+  margin-top: clamp(32px, 4vw, 52px);
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.wpb-agent p {
+  font-weight: 300;
+}
+
+.wpb-agent-name {
+  font-family: var(--wpb-serif);
+  font-size: 1.5rem;
+  font-weight: 400 !important;
+  margin-bottom: 8px !important;
+}
+
+.wpb-agent a {
+  color: #fff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  transition: border-color 0.3s ease;
+}
+
+.wpb-agent a:hover {
+  border-bottom-color: #fff;
+}
+
+.wpb-agent-logo {
+  display: block;
+  height: 42px;
+  width: auto;
+  margin-top: 28px;
+}
+
+/* Form on the dark panel */
+.wpb-form {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+
+.wpb-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.wpb-field {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.wpb-field span {
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.wpb-field input,
+.wpb-field textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  font: inherit;
+  font-weight: 300;
+  color: #fff;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  padding: 12px 0;
+  transition: border-color 0.3s ease;
+}
+
+.wpb-field input:focus,
+.wpb-field textarea:focus {
+  border-bottom-color: #fff;
+}
+
+.wpb-field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.wpb-field input::placeholder,
+.wpb-field textarea::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.wpb-submit {
+  justify-self: start;
+}
+
+.wpb-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.wpb-form-status {
+  font-size: 0.95rem;
+}
+
+.wpb-form-status--sent {
+  color: #bfe3d3;
+}
+
+.wpb-form-status--error {
+  color: #ffc2c2;
+}
+
+/* Legal */
+.wpb-legal {
+  background: var(--wpb-sand);
+  padding: clamp(40px, 5vw, 64px) var(--wpb-pad) clamp(48px, 6vw, 80px);
+}
+
+.wpb-legal > * {
+  max-width: var(--wpb-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wpb-exclusive {
+  font-size: 0.9rem;
+  margin-bottom: 18px !important;
+}
+
+.wpb-disclaimer {
+  font-size: 0.72rem;
+  line-height: 1.7;
+  color: #4d5b61;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* Tablet and mobile */
+@media (max-width: 1000px) {
+  .wpb-highlights {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+
+  .wpb-highlight:nth-child(3) {
+    border-left: 0;
+    padding-left: 0;
+  }
+
+  .wpb-details {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-team-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-ross-grid,
+  .wpb-inquire-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .wpb-split,
+  .wpb-split--flip {
+    display: block;
+  }
+
+  .wpb-split-text,
+  .wpb-split--flip .wpb-split-text {
+    max-width: none;
+    margin-bottom: 36px;
+  }
+
+  .wpb-split .wpb-media-set,
+  .wpb-split--flip .wpb-media-set {
+    width: 100%;
+  }
+
+  .wpb-media-set--2 .wpb-media--1,
+  .wpb-split--flip .wpb-media-set--2 .wpb-media--1,
+  .wpb-media-set--2 .wpb-media--2,
+  .wpb-split--flip .wpb-media-set--2 .wpb-media--2 {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    margin-top: 0;
+    border: 0;
+    aspect-ratio: 3 / 2;
+  }
+
+  .wpb-full {
+    height: auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .wpb-full-media {
+    position: relative;
+    height: 62vw;
+    min-height: 280px;
+  }
+
+  .wpb-full::after {
+    display: none;
+  }
+
+  .wpb-full-card {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    width: auto;
+    margin: -48px var(--wpb-pad) 0;
+  }
+
+  .wpb-hero .wpb-hero-lockup {
+    top: 100px;
+    gap: 18px;
+  }
+
+  .wpb-lockup-building {
+    height: 40px;
+  }
+
+  .wpb-lockup-rule {
+    height: 28px;
+  }
+
+  .wpb-lockup-ross {
+    height: 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .wpb-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-detail {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .wpb-highlight {
+    padding: 6px 16px;
+  }
+}
+
+/* Temporary text wordmark (used until the building logo file is supplied) */
+.wpb-lockup-wordmark {
+  font-family: var(--wpb-serif);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+/* Approved quotes */
+.wpb-quotes {
+  background: var(--wpb-sand);
+  padding: clamp(72px, 9vw, 120px) var(--wpb-pad);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(48px, 6vw, 96px);
+}
+
+.wpb-quote {
+  margin: 0;
+  max-width: 560px;
+}
+
+.wpb-quote-text {
+  margin: 0 0 28px;
+  font-family: var(--wpb-serif);
+  font-size: clamp(1.25rem, 1.9vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--wpb-ink);
+}
+
+.wpb-quote-by {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.875rem;
+}
+
+.wpb-quote-name {
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.wpb-quote-role {
+  color: var(--wpb-muted);
+}
+
+@media (max-width: 900px) {
+  .wpb-quotes {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Film */
+.wpb-film {
+  background: var(--wpb-deep);
+  padding: clamp(56px, 7vw, 96px) var(--wpb-pad);
+}
+
+.wpb-film-label {
+  max-width: 1600px;
+  margin: 0 auto 22px;
+  font-family: var(--wpb-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+
+.wpb-film-stage {
+  position: relative;
+  max-width: 1600px;
+  margin: 0 auto;
+  aspect-ratio: var(--wpb-film-ratio, 16 / 9);
+  background: #000;
+  overflow: hidden;
+}
+
+@media (max-width: 700px) {
+  .wpb-film-stage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.wpb-film-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+}
+
+.wpb-film-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+
+.wpb-film-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.wpb-film-poster {
+  object-fit: cover;
+}
+
+.wpb-film-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(8, 16, 20, 0.55), rgba(8, 16, 20, 0.12) 40%, rgba(8, 16, 20, 0.28));
+  transition: background 0.4s ease;
+}
+
+.wpb-film-overlay:hover .wpb-film-shade {
+  background: rgba(8, 16, 20, 0.34);
+}
+
+.wpb-film-play {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(20, 37, 44, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: transform 0.35s ease, background 0.35s ease, color 0.35s ease;
+}
+
+.wpb-film-play svg {
+  margin-left: 4px;
+}
+
+.wpb-film-overlay:hover .wpb-film-play,
+.wpb-film-overlay:focus-visible .wpb-film-play {
+  transform: scale(1.06);
+  background: #fff;
+  color: var(--wpb-deep);
+}
+
+.wpb-film-overlay:focus-visible {
+  outline: none;
+}
+
+.wpb-film-overlay:focus-visible .wpb-film-play {
+  outline: 2px solid #fff;
+  outline-offset: 6px;
+}
+
+.wpb-film-play-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.75rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 700px) {
+  .wpb-film-play {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpb-film-overlay,
+  .wpb-film-play {
+    transition: none;
+  }
+}
+
+/* Restored section layout (text beside images, sides alternate) */
+.wpb-classic {
+  padding: clamp(72px, 9vw, 120px) var(--wpb-pad);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: clamp(40px, 5vw, 80px);
+  align-items: center;
+}
+
+.wpb-classic--image-last {
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+}
+
+.wpb-classic--image-last .wpb-classic-text {
+  order: 2;
+}
+
+.wpb-classic--image-last .wpb-classic-media {
+  order: 1;
+}
+
+.wpb-classic-media {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+.wpb-classic-media--2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.wpb-classic-tile {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--wpb-mist);
+}
+
+.wpb-classic-media--1 .wpb-classic-tile {
+  aspect-ratio: 16 / 10;
+}
+
+.wpb-classic-img {
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.wpb-classic-tile:hover .wpb-classic-img {
+  transform: scale(1.02);
+}
+
+@media (max-width: 900px) {
+  .wpb-classic,
+  .wpb-classic--image-last {
+    grid-template-columns: 1fr;
+  }
+
+  .wpb-classic--image-last .wpb-classic-text,
+  .wpb-classic--image-last .wpb-classic-media {
+    order: initial;
+  }
+}
+
+/* Gallery slider */
+.wpb-gallery {
+  background: var(--wpb-deep);
+  color: #fff;
+  padding: clamp(72px, 9vw, 128px) 0;
+  overflow: hidden;
+}
+
+.wpb-gallery-head {
+  max-width: calc(var(--wpb-max) + 2 * var(--wpb-pad));
+  margin: 0 auto clamp(32px, 4vw, 52px);
+  padding: 0 var(--wpb-pad);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.wpb-gallery-head .wpb-title {
+  margin-bottom: 0;
+}
+
+.wpb-gallery-eyebrow {
+  font-family: var(--wpb-serif);
+  font-style: italic;
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 14px;
+}
+
+.wpb-gallery-tabs {
+  display: flex;
+  gap: clamp(20px, 3vw, 40px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.wpb-gallery-tab {
+  position: relative;
+  background: none;
+  border: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font: inherit;
+  font-size: 0.8rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 0 0 16px;
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.wpb-gallery-tab:hover,
+.wpb-gallery-tab.is-active {
+  color: #fff;
+}
+
+.wpb-gallery-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s ease;
+}
+
+.wpb-gallery-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.wpb-gallery-tab-count {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0.55;
+}
+
+.wpb-gallery-track {
+  position: relative;
+  --wpb-slide-h: clamp(260px, 62vh, 620px);
+  display: flex;
+  gap: clamp(12px, 1.6vw, 24px);
+  height: var(--wpb-slide-h);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: var(--wpb-pad);
+  padding: 0 var(--wpb-pad);
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  outline-offset: -2px;
+}
+
+.wpb-gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Keeps the last slide from stopping short of the edge */
+.wpb-gallery-track::after {
+  content: "";
+  flex: 0 0 1px;
+}
+
+.wpb-gallery-slide {
+  position: relative;
+  flex: 0 0 auto;
+  height: 100%;
+  max-width: 88vw;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+}
+
+.wpb-gallery-img {
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.wpb-gallery-slide:hover .wpb-gallery-img {
+  transform: scale(1.03);
+}
+
+.wpb-gallery-controls {
+  max-width: calc(var(--wpb-max) + 2 * var(--wpb-pad));
+  margin: clamp(24px, 3vw, 40px) auto 0;
+  padding: 0 var(--wpb-pad);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+}
+
+.wpb-gallery-counter {
+  font-family: var(--wpb-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+  white-space: nowrap;
+}
+
+.wpb-gallery-counter span {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.wpb-gallery-progress {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.wpb-gallery-progress span {
+  display: block;
+  height: 3px;
+  margin-top: -1px;
+  background: #fff;
+  transition: width 0.35s ease;
+}
+
+.wpb-gallery-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.wpb-gallery-arrow,
+.wpb-lightbox-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, opacity 0.25s ease;
+}
+
+.wpb-gallery-arrow:hover:not(:disabled),
+.wpb-lightbox-btn:hover:not(:disabled) {
+  background: #fff;
+  color: var(--wpb-deep);
+  border-color: #fff;
+}
+
+.wpb-gallery-arrow:disabled,
+.wpb-lightbox-btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Fullscreen viewer */
+.wpb-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgb(8, 16, 20);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: wpb-fade 0.25s ease;
+}
+
+@keyframes wpb-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.wpb-lightbox-backdrop {
+  position: absolute;
+  inset: 0;
+  background: none;
+  border: 0;
+  cursor: zoom-out;
+}
+
+.wpb-lightbox-frame {
+  position: relative;
+  width: min(92vw, 1600px);
+  height: min(80vh, 900px);
+  overflow: hidden;
+  touch-action: none;
+  cursor: zoom-in;
+  user-select: none;
+}
+
+.wpb-lightbox-frame.is-zoomed {
+  cursor: grab;
+}
+
+.wpb-lightbox-frame.is-dragging {
+  cursor: grabbing;
+}
+
+.wpb-lightbox-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: center;
+  transition: transform 0.25s ease;
+  will-change: transform;
+}
+
+.wpb-lightbox-frame.is-dragging .wpb-lightbox-zoom {
+  transition: none;
+}
+
+.wpb-lightbox-img {
+  object-fit: contain;
+  -webkit-user-drag: none;
+}
+
+.wpb-lightbox-counter {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+  white-space: nowrap;
+}
+
+.wpb-lightbox-tools {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+/* Magnifier button shown on every image */
+.wpb-zoom-btn {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(20, 37, 44, 0.55);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  cursor: zoom-in;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.wpb-zoom-btn:hover,
+.wpb-gallery-slide:hover .wpb-zoom-btn,
+.wpb-zoom-btn:focus-visible {
+  background: #fff;
+  color: var(--wpb-deep);
+  transform: scale(1.06);
+}
+
+.wpb-zoom-btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.wpb-zoom-btn--top {
+  top: 20px;
+  bottom: auto;
+  right: 20px;
+}
+
+.wpb-zoom-btn--hero {
+  right: var(--wpb-pad);
+  bottom: clamp(56px, 9vh, 96px);
+}
+
+.wpb-zoom-btn--icon {
+  pointer-events: none;
+}
+
+.wpb-lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.wpb-lightbox-nav--prev { left: 24px; }
+.wpb-lightbox-nav--next { right: 24px; }
+
+@media (max-width: 700px) {
+  .wpb-gallery-head {
+    align-items: flex-start;
+  }
+
+  .wpb-gallery-tabs {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .wpb-gallery-tab {
+    letter-spacing: 0.12em;
+    font-size: 0.7rem;
+  }
+
+  .wpb-gallery-tab-count {
+    display: none;
+  }
+
+  .wpb-gallery-arrow {
+    width: 44px;
+    height: 44px;
+  }
+
+  .wpb-lightbox-frame {
+    width: 100vw;
+    height: 70vh;
+  }
+
+  .wpb-lightbox-nav {
+    top: auto;
+    bottom: 14px;
+    transform: none;
+    width: 44px;
+    height: 44px;
+  }
+
+  .wpb-lightbox-nav--prev { left: 16px; }
+  .wpb-lightbox-nav--next { right: 16px; }
+  .wpb-lightbox-tools { top: 16px; right: 16px; gap: 8px; }
+  .wpb-lightbox-tools .wpb-lightbox-btn { width: 44px; height: 44px; }
+
+  .wpb-zoom-btn {
+    width: 40px;
+    height: 40px;
+    right: 10px;
+    bottom: 10px;
+  }
+
+  .wpb-zoom-btn--top {
+    top: 14px;
+    right: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpb-gallery-track { scroll-behavior: auto; }
+  .wpb-gallery-img,
+  .wpb-gallery-progress span { transition: none; }
+}
+
+/* Three quotes side by side */
+.wpb-quotes--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 64px);
+}
+
+.wpb-quotes--3 .wpb-quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wpb-quotes--3 .wpb-quote-text {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+}
+
+@media (max-width: 1100px) {
+  .wpb-quotes--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Shorecrest: refined waterfront living. Thin, widely tracked capitals with supporting lines in a
+   classic serif, warm taupe and soft slate blue panels with white type. Hex values are approximations
+   until the brand color sheet is supplied. */
+.wpb-page--shorecrest {
+  --wpb-ink: #27333d;
+  --wpb-body: #3c4853;
+  --wpb-muted: #66737d;
+  --wpb-sand: #f3eee8;
+  --wpb-sea: #e6ecf0;
+  --wpb-mist: #e3e8ec;
+  --wpb-deep: #202c37;
+  --wpb-taupe: #7b6a5a;
+  --wpb-slate: #566a7d;
+  --wpb-sans: var(--font-raleway), system-ui, sans-serif;
+}
+
+.wpb-page--shorecrest h1,
+.wpb-page--shorecrest h2,
+.wpb-page--shorecrest h3 {
+  font-family: var(--wpb-sans);
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  line-height: 1.35;
+}
+
+.wpb-page--shorecrest .wpb-title {
+  font-size: clamp(1.3rem, 2vw, 1.8rem);
+}
+
+.wpb-page--shorecrest .wpb-title--small,
+.wpb-page--shorecrest .wpb-team-name {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  letter-spacing: 0.16em;
+}
+
+.wpb-page--shorecrest .wpb-hero-tagline {
+  font-family: var(--wpb-sans);
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.wpb-page--shorecrest .wpb-hero-title {
+  font-size: clamp(2rem, 4.8vw, 4.1rem);
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  max-width: 14ch;
+  margin-bottom: 26px;
+}
+
+.wpb-page--shorecrest .wpb-hero-support {
+  font-family: var(--wpb-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.2rem, 1.9vw, 1.55rem);
+  letter-spacing: 0.02em;
+}
+
+.wpb-page--shorecrest .wpb-lockup-building {
+  height: 88px;
+}
+
+.wpb-page--shorecrest .wpb-inquire {
+  background: var(--wpb-slate);
+}
+
+.wpb-page--shorecrest .wpb-full-card {
+  color: #fff;
+  background: rgba(86, 106, 125, 0.95);
+}
+
+.wpb-page--shorecrest #life-on-the-water .wpb-full-card {
+  background: rgba(123, 106, 90, 0.95);
+}
+
+.wpb-page--shorecrest .wpb-full-card .wpb-body {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 900px) {
+  .wpb-page--shorecrest .wpb-lockup-building {
+    height: 60px;
+  }
+}

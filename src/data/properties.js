@@ -780,16 +780,32 @@ const properties = [
   },
   {
     id: 22,
-    title: "N Genesee",
-    price: "",
-    status: "coming-soon",
-    images: [],
-    description: "Coming soon.",
-    area: "",
-    bedrooms: "",
-    bathrooms: "",
-    address: "",
-    features: [],
+    title: "1444 N Genesee Ave",
+    price: 3599500,
+    status: "sale", // MLS: Active (went active December 5, 2026)
+    mlsNumber: "26111260",
+    images: Array.from(
+      { length: 40 },
+      (_, i) => `/images/properties/1444/${i + 1}.jpg`
+    ),
+    lat: 34.0970571,
+    lng: -118.3580767,
+    description:
+      "In the heart of Spaulding Square, this 1938 two-story home sits on a quiet, tree-lined block, a short walk from Sunset Boulevard's gourmet markets, fitness studios, restaurants and Hollywood landmarks. Designer-renovated throughout, it brings together Roman clay walls, rich wood paneling, Elitis Paris and Loro Piana suede wall coverings, limestone door surrounds and new white oak floors. The kitchen is anchored by a La Cornue range. On the main level, the third bedroom now works as a lounge and office, with an egress window and a closet plumbed for a future en suite bath. Upstairs are two bedroom suites, the primary with a private balcony and walk-in closet. From both the living room and the kitchen, French doors step out to a covered porch and a secluded garden with a heated pool and spa.",
+    area: 2208, // approx. square feet of interior living space
+    bedrooms: 3,
+    bathrooms: 2.5, // 2 full baths and 1 half bath
+    address: "1444 N Genesee Ave, Los Angeles, CA 90046",
+    features: [
+      "Built 1938",
+      "Mediterranean, two stories",
+      "Designer-renovated throughout",
+      "La Cornue range",
+      "New white oak floors",
+      "Covered porch and secluded garden",
+      "Heated pool and spa",
+      "Primary suite with private balcony and walk-in closet",
+    ],
     contactDealer: {
       name: "Bachir Oueida",
       phone: "(310)-722-7727",

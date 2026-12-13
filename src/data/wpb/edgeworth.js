@@ -107,7 +107,7 @@ export const edgeworth = {
     },
     {
       id: "interiors",
-      tagline: "Beauty Within Interiors",
+      tagline: "Beauty Within",
       paragraphs: [
         "For MAWD | March and White Design, beauty is found in balance. Edgeworth’s interiors are inspired by the sculptural language and material character of the architecture itself. Natural materials, contemporary forms, and refined detailing come together with warmth and softness.",
         "The vision takes shape in two distinct palettes—the light and luminous Jasmine, and the rich and layered Hibiscus. Each captures a contemporary expression of timeless sophistication, relaxed in spirit and imbued with the sensibility of the Riviera.",
@@ -262,7 +262,7 @@ export const edgeworth = {
   disclaimer:
     'WE ARE PLEDGED TO THE LETTER AND SPIRIT OF THE U.S. POLICY FOR ACHIEVEMENT OF EQUAL HOUSING OPPORTUNITY THROUGHOUT THE NATION. WE ENCOURAGE AND SUPPORT AN AFFIRMATIVE ADVERTISING AND MARKETING PROGRAM IN WHICH THERE ARE NO BARRIERS TO OBTAINING HOUSING BECAUSE OF RACE, COLOR, RELIGION, SEX, HANDICAP, FAMILIAL STATUS OR NATIONAL ORIGIN. This is not an offer to sell or solicitation of offers to buy the condominium units in jurisdictions where such offer or solicitation cannot be made or are otherwise prohibited by law, and your eligibility for purchase will depend upon your state of residency. This offering is made only by the offering documents for the condominium, and no statement should be relied upon if not made in the offering documents. The features, amenities, designs, design professionals, finishes and specifications are proposed only, and the Developer reserves the right to modify, substitute, revise or withdraw any or all of the same in its sole discretion and without prior notice. Any references to sizes, areas, ceiling heights or dimensions are approximate and subject to change. This Condominium is being developed by Related-Frisbie Flagler Property Owner, LLC, a Delaware limited liability company ("Developer"). Any and all statements, disclosures and/or representations shall be deemed made by Developer and not Related Ross, any principal of Related Ross and/or any affiliates, and any purchaser agrees to look solely to Developer (and not to Related Ross and/or any of its affiliates or principals) with respect to any and all matters relating to the marketing and/or development of the Condominium and with respect to the sales of units in the Condominium. ORAL REPRESENTATIONS CANNOT BE RELIED UPON AS CORRECTLY STATING THE REPRESENTATIONS OF THE DEVELOPER. FOR CORRECT REPRESENTATIONS, MAKE REFERENCE TO THIS BROCHURE AND TO THE DOCUMENTS REQUIRED BY SECTION 718.503, FLORIDA STATUTES, TO BE FURNISHED BY A DEVELOPER TO A BUYER OR LESSEE.',
 
-  ctaLabel: "Inquire Privately",
+  ctaLabel: "Contact Us",
 
   // Supplied film. Shown after the introduction, played on demand.
   film: {

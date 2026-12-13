@@ -104,7 +104,7 @@
 
 .properties-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   gap: 30px;
 }
 
@@ -477,6 +477,13 @@
   color: #7f8c8d;
   font-size: 1rem;
   margin-bottom: 15px;
+}
+
+.property-mls {
+  color: #7f8c8d;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  margin: -8px 0 15px;
 }
 
 .property-price {

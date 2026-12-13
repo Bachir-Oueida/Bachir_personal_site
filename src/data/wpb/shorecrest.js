@@ -105,6 +105,8 @@ export const shorecrest = {
     {
       id: "residences",
       layout: "classic",
+      // Two landscape photos, stacked, so they fill the column beside the longer copy.
+      media: "stack",
       tagline: "Homes With Sophisticated Intimacy",
       paragraphs: [
         "To complement the boldness of Shorecrest’s exterior, Rottet Studio brings understated elegance to the interiors. Warm neutrals, open spaces, and amenities featuring subtle curves to reflect Shorecrest’s mosaic façade reveal that every detail has been purposefully chosen. At once forward-looking and timeless, open yet intimate, Shorecrest’s residences evoke the comfort of home while also offering a sense of escape.",
@@ -202,16 +204,9 @@ export const shorecrest = {
     },
   ],
 
-  // Related Ross section (shared Related Ross copy from the approved guidelines)
-  relatedRoss: [
-    {
-      heading: "West Palm Beach Roots. Global Perspective.",
-      paragraphs: [
-        "Led by Stephen Ross, Related Ross is a West Palm Beach-based development firm with an unparalleled record in luxury residential and mixed-use development. The company has shaped the transformation of West Palm Beach through projects including CityPlace, Shorecrest, and South Flagler House.",
-        "Related Ross develops, manages, and programs each property in perpetuity. The same vision that creates each building sustains it, through Related Management and Related Life.",
-      ],
-    },
-  ],
+  // "West Palm Beach Roots. Global Perspective." is approved for Edgeworth only.
+  // Shorecrest has no Related Ross body copy of its own, so this section is omitted.
+  relatedRoss: [],
 
   exclusiveSalesLine: "Exclusive sales by Adam McPherson of Related Ross Sales.",
 

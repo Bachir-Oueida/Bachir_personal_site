@@ -176,6 +176,9 @@ export default function PropertyDetail({ property }) {
             {property.address ? (
               <p className="property-location">{property.address}</p>
             ) : null}
+            {property.mlsNumber ? (
+              <p className="property-mls">MLS# {property.mlsNumber}</p>
+            ) : null}
             {property.banner ? (
               <p className="listing-banner detail">{property.banner}</p>
             ) : property.price ? (

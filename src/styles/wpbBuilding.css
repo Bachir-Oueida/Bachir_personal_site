@@ -42,6 +42,7 @@
 .wpb-title {
   font-size: clamp(1.9rem, 3vw, 2.85rem);
   margin-bottom: 28px;
+  hyphens: none; /* headings wrap between words, never inside one */
 }
 
 .wpb-title::after {
@@ -167,6 +168,7 @@
   color: #fff;
   overflow: hidden;
   background: var(--wpb-deep);
+  padding-top: 118px; /* clears the fixed site header */
 }
 
 .wpb-hero-media {
@@ -188,12 +190,14 @@
   pointer-events: none;
 }
 
+/* The logo takes up space in the hero (it is not pinned), so the text below can never
+   run into it. On short screens the hero simply grows taller than the viewport. */
 .wpb-hero .wpb-hero-lockup {
-  position: absolute;
-  top: 118px; /* clears the fixed site header */
-  left: 50%;
-  transform: translateX(-50%);
+  position: relative;
   z-index: 2;
+  flex: none;
+  align-self: center;
+  margin-bottom: auto;
   width: max-content;
   max-width: calc(100vw - 2 * var(--wpb-pad));
 }
@@ -201,6 +205,7 @@
 .wpb-hero-content {
   position: relative;
   z-index: 2;
+  margin-top: clamp(40px, 7vh, 80px); /* minimum room between the logo and the text */
   padding: 0 var(--wpb-pad) clamp(56px, 9vh, 96px);
   max-width: 1100px;
 }
@@ -252,11 +257,11 @@
   @keyframes wpb-fade {
     from {
       opacity: 0;
-      transform: translateX(-50%) translateY(-8px);
+      transform: translateY(-8px);
     }
     to {
       opacity: 1;
-      transform: translateX(-50%);
+      transform: none;
     }
   }
 }
@@ -825,8 +830,11 @@
     margin: -48px var(--wpb-pad) 0;
   }
 
+  .wpb-hero {
+    padding-top: 100px;
+  }
+
   .wpb-hero .wpb-hero-lockup {
-    top: 100px;
     gap: 18px;
   }
 
@@ -1079,6 +1087,16 @@
 
 .wpb-classic-media--2 {
   grid-template-columns: 1fr 1fr;
+}
+
+/* Two landscape photos stacked in one column, used where the copy is much taller than a side-by-side pair */
+.wpb-classic-media--stack {
+  grid-template-columns: 1fr;
+  align-self: stretch;
+}
+
+.wpb-classic-media--stack .wpb-classic-tile {
+  aspect-ratio: 16 / 9;
 }
 
 .wpb-classic-tile {
@@ -1568,6 +1586,11 @@
 .wpb-page--shorecrest .wpb-team-name {
   font-size: clamp(1.05rem, 1.4vw, 1.3rem);
   letter-spacing: 0.16em;
+}
+
+/* The Shorecrest crest is taller than the other building marks, so it needs more room above the tagline. */
+.wpb-page--shorecrest .wpb-hero-content {
+  margin-top: clamp(80px, 11vh, 140px);
 }
 
 .wpb-page--shorecrest .wpb-hero-tagline {

@@ -25,16 +25,16 @@ export const southFlagler = {
   },
 
   hero: {
-    leadHeadline: "A Timeless Waterfront Masterpiece",
-    supportingLine: "Estate Living in the Sky",
-    tagline: "A Once-in-a-Lifetime Address",
+    leadHeadline: "A timeless waterfront masterpiece",
+    supportingLine: "Estate living in the sky",
+    tagline: "A once-in-a-lifetime address",
     image: "/images/wpb/south-flagler-house/3764.webp",
     imageAlt: "South Flagler House aerial rendering at dusk on South Flagler Drive in West Palm Beach",
   },
 
   // Key facts (from the Co-Broker two-pager)
   highlights: [
-    { value: "From $7.9M", label: "Starting Price" },
+    { value: "From $8M", label: "Starting Price" },
     { value: "95", label: "Residences" },
     { value: "2–4", label: "Bedrooms" },
     { value: "March 2027", label: "Arriving" },
@@ -59,7 +59,7 @@ export const southFlagler = {
   ],
 
   intro: {
-    tagline: "A Timeless Waterfront Masterpiece",
+    tagline: "A timeless waterfront masterpiece",
     paragraphs: [
       "In an idyllic waterfront location overlooking the Intracoastal, Palm Beach Island, and iconic Worth Avenue, South Flagler House is the first and only residential high-rise in Palm Beach County that globally renowned Robert A. M. Stern Architects has designed. Crafted with a meticulous eye for quality and detail, the result is a masterpiece of timeless character and elegance to be enjoyed for generations to come.",
     ],
@@ -76,7 +76,7 @@ export const southFlagler = {
     {
       id: "architecture",
       layout: "classic",
-      tagline: "Designed for Rarefied Living",
+      tagline: "Designed for rarefied living",
       paragraphs: [
         "South Flagler House epitomizes the uncompromising quality and effortless lifestyle that visionary developer Related Ross assures, partnered with Robert A.M. Stern Architects and interior design firm Pembrooke & Ives. Artfully combining the vibrant spirit and neoclassical grandeur of West Palm Beach with the conveniences and comforts of contemporary luxury living, the property stands as a significant new landmark on Florida’s legendary Gold Coast.",
       ],
@@ -88,7 +88,7 @@ export const southFlagler = {
     {
       id: "landmark",
       layout: "full",
-      tagline: "An Inspirational Landmark",
+      tagline: "An inspirational landmark",
       paragraphs: [
         "South Flagler House reflects the soul and energy of its community and the neighborhood’s design ethos with classic details and contextual materiality. Two 28-story structures soar from a unifying podium lined with stepped gardens and guest suites; while floor-to-ceiling windows maximize the stunning, wrap around panoramas of water, city, and sky.",
       ],
@@ -97,7 +97,7 @@ export const southFlagler = {
     {
       id: "residences",
       layout: "classic",
-      tagline: "Elevated Living",
+      tagline: "Elevated living",
       paragraphs: [
         "Pembrooke & Ives’ contemporary aesthetic perfectly complements Robert A.M. Stern Architect’s timeless style, resulting in soulful spaces designed for modern living. Bespoke furnishings are of the highest quality, with materials carefully selected to impart a tangible sense of place. A selection of top of the line finishes are available. Lofty ceilings create abundant space and light; while floor-to-ceiling windows frame the magnificent views.",
       ],
@@ -109,7 +109,7 @@ export const southFlagler = {
     {
       id: "amenities",
       layout: "classic",
-      tagline: "An Effortless Lifestyle",
+      tagline: "An effortless lifestyle",
       paragraphs: [
         "From comprehensive sports, spa, and fitness facilities to children’s recreation areas, South Flagler House offers its residents of all ages a rich diversity of exceptional on-site amenities. The swimming pool with its vanishing edge and stunning Lake Worth Lagoon views is adorned by private cabanas and connects to a host of indoor and outdoor social spaces. These include a sunset terrace, entertainment lounge with catering kitchen, two private dining rooms, wine room, and a library. Executive office spaces and conference rooms meet business needs.",
       ],
@@ -121,7 +121,7 @@ export const southFlagler = {
     {
       id: "well-being",
       layout: "classic",
-      tagline: "Amplified Well-Being",
+      tagline: "Amplified well\u2011being",
       paragraphs: [
         "The fitness facilities include an indoor pickleball court and lounge, a golf simulator, and private training studios. Residents have access to a comprehensive fitness center, as well as outdoor lawns for Pilates, yoga, and workout sessions. The serene spa features treatment rooms, a beauty salon, and unisex hydrotherapy. While changing areas feature vitality pools, ice plunge pools, steam rooms, and saunas.",
       ],
@@ -133,7 +133,7 @@ export const southFlagler = {
     {
       id: "neighborhood",
       layout: "statement",
-      tagline: "A World of Exploration",
+      tagline: "A world of exploration",
       paragraphs: [
         "Within a mere five-minute drive of South Flagler House discover Worth Avenue’s four famous blocks in Palm Beach across the span of Royal Park Bridge, downtown’s CityPlace abuzz with restaurants and shopping, and the Kravis Center for the Performing Arts, which hosts concerts, plays, and dance performances in its four magnificent theaters. The Ann Norton Sculpture Gardens rest a 10-minute amble south along the water; while the Royal Poinciana Plaza is just two miles north.",
       ],
@@ -167,14 +167,12 @@ export const southFlagler = {
     },
   ],
 
-  // Related Ross section (shared Related Ross copy from the approved guidelines)
+  // The headline is approved for this building. It has no body copy of its own,
+  // and the paragraphs previously shown here were Edgeworth's Related Ross copy.
   relatedRoss: [
     {
-      heading: "Trust in a Legacy of Landmarks",
-      paragraphs: [
-        "Led by Stephen Ross, Related Ross is a West Palm Beach-based development firm with an unparalleled record in luxury residential and mixed-use development. The company has shaped the transformation of West Palm Beach through projects including CityPlace, Shorecrest, and South Flagler House.",
-        "Related Ross develops, manages, and programs each property in perpetuity. The same vision that creates each building sustains it, through Related Management and Related Life.",
-      ],
+      heading: "Trust in a legacy of landmarks",
+      paragraphs: [],
     },
   ],
 

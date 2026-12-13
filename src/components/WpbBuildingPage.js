@@ -144,6 +144,7 @@ export default function WpbBuildingPage({ building }) {
           // Restored layout: 4:8 split, image side alternates, images at 4:3 (16:10 when single).
           const imageLast = classicIndex++ % 2 === 1;
           const images = (section.images ?? []).slice(0, 2);
+          const stacked = section.media === "stack";
           return (
             <section
               className={`wpb-classic ${imageLast ? "wpb-classic--image-last" : ""}`}
@@ -154,14 +155,14 @@ export default function WpbBuildingPage({ building }) {
                 <h2 className="wpb-title">{section.tagline}</h2>
                 <Paragraphs items={section.paragraphs} />
               </div>
-              <div className={`wpb-classic-media wpb-classic-media--${images.length}`}>
+              <div className={`wpb-classic-media wpb-classic-media--${stacked ? "stack" : images.length}`}>
                 {images.map((image, imageIndex) => (
                   <div className="wpb-classic-tile" key={image.src}>
                     <Image
                       src={image.src}
                       alt={image.alt}
                       fill
-                      sizes="(max-width: 900px) 100vw, 60vw"
+                      sizes={stacked ? "(max-width: 900px) 100vw, 62vw" : "(max-width: 900px) 100vw, 60vw"}
                       className="wpb-classic-img"
                     />
                     <WpbZoomButton images={zoomList(images)} index={imageIndex} label={section.tagline} />
@@ -249,26 +250,28 @@ export default function WpbBuildingPage({ building }) {
         </section>
       )}
 
-      {/* Related Ross */}
-      <section className="wpb-ross">
-        <div className="wpb-ross-inner">
-          <Image
-            src={b.logos.relatedRoss.black.src}
-            alt="Related Ross logo"
-            width={b.logos.relatedRoss.black.width}
-            height={b.logos.relatedRoss.black.height}
-            className="wpb-ross-logo"
-          />
-          <div className="wpb-ross-grid">
-            {b.relatedRoss.map((block) => (
-              <div className="wpb-ross-block" key={block.heading}>
-                <h2 className="wpb-title wpb-title--small">{block.heading}</h2>
-                <Paragraphs items={block.paragraphs} />
-              </div>
-            ))}
+      {/* Related Ross. Omitted when a building has no approved copy of its own. */}
+      {b.relatedRoss?.length > 0 && (
+        <section className="wpb-ross">
+          <div className="wpb-ross-inner">
+            <Image
+              src={b.logos.relatedRoss.black.src}
+              alt="Related Ross logo"
+              width={b.logos.relatedRoss.black.width}
+              height={b.logos.relatedRoss.black.height}
+              className="wpb-ross-logo"
+            />
+            <div className="wpb-ross-grid">
+              {b.relatedRoss.map((block) => (
+                <div className="wpb-ross-block" key={block.heading}>
+                  <h2 className="wpb-title wpb-title--small">{block.heading}</h2>
+                  <Paragraphs items={block.paragraphs} />
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* Inquiry and broker details */}
       <section className="wpb-inquire" id="inquire">

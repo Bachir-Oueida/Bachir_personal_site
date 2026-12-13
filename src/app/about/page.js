@@ -106,11 +106,10 @@ export default function AboutPage() {
                   real estate seamless, efficient, and as enjoyable as possible
                   by providing solid guidance each step of the way. With a
                   dedicated approach, Bachir Oueida is your resource to all
-                  things real estate. As a member of the worlds leading
-                  independent consultancy firms Knight Frank, Bachir has a
-                  competitive advantage to ensure clients have the most up to
-                  date advice and guidance whether you’re buying, selling, or
-                  investing. Bachir and his associates offer unforgettable world
+                  things real estate. Through global referral relationships,
+                  Bachir has a competitive advantage to ensure clients have the
+                  most up to date advice and guidance whether you’re buying,
+                  selling, or investing. Bachir and his associates offer unforgettable world
                   class support and service.
                 </p>
             </div>

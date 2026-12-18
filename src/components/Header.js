@@ -75,6 +75,16 @@ export default function Header() {
       ] 
     },
     {
+      name: 'West Palm Beach',
+      path: '/west-palm-beach/edgeworth',
+      hasDropdown: true,
+      dropdownItems: [
+        { name: 'Edgeworth', path: '/west-palm-beach/edgeworth' },
+        { name: 'South Flagler House', path: '/west-palm-beach/south-flagler-house' },
+        { name: 'Shorecrest', path: '/west-palm-beach/shorecrest' },
+      ]
+    },
+    {
       name: 'Communities',
       path: '/communities',
       hasDropdown: false
